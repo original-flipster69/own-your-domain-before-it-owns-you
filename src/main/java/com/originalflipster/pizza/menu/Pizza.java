@@ -1,20 +1,45 @@
 package com.originalflipster.pizza.menu;
 
-import com.originalflipster.pizza.kernel.Size;
+import com.originalflipster.pizza.kernel.Money;
 
 class Pizza {
 
+  private final int id;
   private final String name;
-  private final Size size;
-  private final boolean napoli;
-  private final boolean glutenfree;
-  private final boolean vegan;
+  private final String description;
+  private final Category category;
+  private final Money price;
+  private boolean available;
 
-  public Pizza(String name, Size size, boolean napoli, boolean glutenfree, boolean vegan) {
+  Pizza(
+      int id, String name, String description, Category category, Money price, boolean available) {
+    this.id = id;
     this.name = name;
-    this.size = size;
-    this.napoli = napoli;
-    this.glutenfree = glutenfree;
-    this.vegan = vegan;
+    this.description = description;
+    this.category = category;
+    this.price = price;
+    this.available = available;
+  }
+
+  Category getCategory() {
+    return category;
+  }
+
+  void setAvailable(boolean available) {
+    this.available = available;
+  }
+
+  MenuItem toItem() {
+    return new MenuItem(id, name, price);
+  }
+
+  static Pizza fromEntity(PizzaEntity e) {
+    return new Pizza(
+        e.getId(),
+        e.getName(),
+        e.getDescription(),
+        e.getCategory(),
+        new Money(e.getPriceAmount(), e.getPriceCurrency()),
+        e.isAvailable());
   }
 }

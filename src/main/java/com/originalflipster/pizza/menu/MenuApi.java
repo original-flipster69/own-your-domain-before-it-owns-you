@@ -24,12 +24,12 @@ class MenuApi {
   }
 
   @GetMapping("/{id}")
-  MenuItem getItemDetails(@PathParam("id") String id) {
-    return service.getItemDetails();
+  MenuItem getItemDetails(@PathParam("id") int id) {
+    return service.getItemDetails(id);
   }
 
   @PutMapping("/{id}/availability")
-  void updateAvailability(@PathParam("id") String id, boolean request) {
-    service.updateAvailability(1, false);
+  void updateAvailability(@PathParam("id") int id, boolean request) {
+    service.updateAvailability(id, request);
   }
 }

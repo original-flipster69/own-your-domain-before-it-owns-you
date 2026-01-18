@@ -1,9 +1,7 @@
 package com.originalflipster.pizza.menu;
 
-import com.originalflipster.pizza.kernel.Currency;
-import com.originalflipster.pizza.kernel.Money;
-import java.math.BigDecimal;
-import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -13,24 +11,40 @@ class MenuService {
 
   private final PizzaRepository repo;
 
-  public MenuService(PizzaRepository repo) {
+  MenuService(PizzaRepository repo) {
     this.repo = repo;
   }
 
+  @Transactional(readOnly = true)
   MenuDto getMenuOverview() {
-    var res = repo.findAll();
-    return new MenuDto(
-        List.of(
-            new Group(
-                Category.PIZZA,
-                List.of(
-                    new MenuItem(
-                        res.get(0).getId(), "name", new Money(BigDecimal.ONE, Currency.EURO))))));
+
+    var pizzas = repo.findByAvailableTrue().stream().map(Pizza::fromEntity).toList();
+
+    var grouped = pizzas.stream().collect(Collectors.groupingBy(Pizza::getCategory));
+
+    var groups =
+        grouped.entrySet().stream()
+            .map(e -> new Group(e.getKey(), e.getValue().stream().map(p -> p.toItem()).toList()))
+            .toList();
+
+    return new MenuDto(groups);
   }
 
-  MenuItem getItemDetails() {
-    return null;
+  @Transactional(readOnly = true)
+  MenuItem getItemDetails(int id) {
+
+    var pizza =
+        repo.findById(id)
+            .map(Pizza::fromEntity)
+            .orElseThrow(() -> new NoSuchElementException("Pizza not found"));
+
+    return pizza.toItem();
   }
 
-  void updateAvailability(int id, boolean available) {}
+  void updateAvailability(int id, boolean available) {
+
+    var entity = repo.findById(id).orElseThrow(() -> new NoSuchElementException("Pizza not found"));
+
+    entity.setAvailable(available);
+  }
 }

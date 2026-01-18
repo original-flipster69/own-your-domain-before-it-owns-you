@@ -32,4 +32,16 @@ public record Money(BigDecimal amount, Currency currency) {
   public static Money zero(Currency currency) {
     return new Money(BigDecimal.ZERO, currency);
   }
+
+  public static Money euro(BigDecimal amount) {
+    return new Money(amount, Currency.EURO);
+  }
+
+  public static Money dollar(BigDecimal amount) {
+    return new Money(amount, Currency.DOLLAR);
+  }
+
+  public static Money yen(BigDecimal amount) {
+    return new Money(amount, Currency.YEN);
+  }
 }
