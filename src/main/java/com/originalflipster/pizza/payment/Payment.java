@@ -1,7 +1,7 @@
 package com.originalflipster.pizza.payment;
 
-import com.originalflipster.pizza.kernel.Money;
-import com.originalflipster.pizza.kernel.OrderId;
+import com.originalflipster.pizza.commons.Money;
+import com.originalflipster.pizza.commons.OrderId;
 
 class Payment {
 

@@ -1,6 +1,6 @@
 package com.originalflipster.pizza.compensation;
 
-import com.originalflipster.pizza.kernel.FailureReason;
+import com.originalflipster.pizza.delivery.FailureReason;
 
 sealed interface CompensationPolicy permits DefaultCompensationPolicy {
 

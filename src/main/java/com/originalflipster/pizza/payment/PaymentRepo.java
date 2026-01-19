@@ -1,6 +1,6 @@
 package com.originalflipster.pizza.payment;
 
-import com.originalflipster.pizza.kernel.OrderId;
+import com.originalflipster.pizza.commons.OrderId;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 

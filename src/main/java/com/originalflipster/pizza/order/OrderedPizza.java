@@ -1,7 +1,7 @@
 package com.originalflipster.pizza.order;
 
-import com.originalflipster.pizza.kernel.Money;
-import com.originalflipster.pizza.kernel.Size;
+import com.originalflipster.pizza.commons.Money;
+import com.originalflipster.pizza.menu.Size;
 import java.util.Set;
 
 class OrderedPizza {

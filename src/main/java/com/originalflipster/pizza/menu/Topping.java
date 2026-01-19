@@ -1,6 +1,6 @@
 package com.originalflipster.pizza.menu;
 
-import com.originalflipster.pizza.kernel.Money;
+import com.originalflipster.pizza.commons.Money;
 import java.math.BigDecimal;
 
 enum Topping {

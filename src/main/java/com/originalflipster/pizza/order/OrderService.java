@@ -1,9 +1,10 @@
 package com.originalflipster.pizza.order;
 
-import com.originalflipster.pizza.kernel.OrderId;
-import com.originalflipster.pizza.kernel.event.OrderPaidEvent;
+import com.originalflipster.pizza.commons.OrderId;
+import com.originalflipster.pizza.payment.OrderPaidEvent;
 import org.hibernate.validator.internal.constraintvalidators.bv.time.pastorpresent.PastOrPresentValidatorForCalendar;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,7 +36,12 @@ class OrderService {
 
   void cancel() {}
 
+  @EventListener
+  void onOrderPaid(OrderPaidEvent event) {
+    publisher.publishEvent(new OrderOpenEvent());
+  }
+
   void submit(OrderId orderId) {
-    publisher.publishEvent(new OrderPaidEvent(orderId));
+    publisher.publishEvent(new OrderOpenEvent());
   }
 }

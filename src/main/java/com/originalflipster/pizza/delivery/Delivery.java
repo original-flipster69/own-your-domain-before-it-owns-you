@@ -1,7 +1,6 @@
 package com.originalflipster.pizza.delivery;
 
-import com.originalflipster.pizza.kernel.FailureReason;
-import com.originalflipster.pizza.kernel.OrderId;
+import com.originalflipster.pizza.commons.OrderId;
 import java.time.Instant;
 
 class Delivery {

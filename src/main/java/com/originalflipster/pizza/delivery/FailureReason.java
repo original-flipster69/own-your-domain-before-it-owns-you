@@ -1,4 +1,4 @@
-package com.originalflipster.pizza.kernel;
+package com.originalflipster.pizza.delivery;
 
 public enum FailureReason {
   CUSTOMER_NOT_AVAILABLE,

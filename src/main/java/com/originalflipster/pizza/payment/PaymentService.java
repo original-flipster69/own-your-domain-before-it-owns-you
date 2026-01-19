@@ -1,9 +1,7 @@
 package com.originalflipster.pizza.payment;
 
-import com.originalflipster.pizza.kernel.Money;
-import com.originalflipster.pizza.kernel.OrderId;
-import com.originalflipster.pizza.kernel.event.OrderPaidEvent;
-import com.originalflipster.pizza.kernel.event.RefundRequestedEvent;
+import com.originalflipster.pizza.commons.Money;
+import com.originalflipster.pizza.commons.OrderId;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;

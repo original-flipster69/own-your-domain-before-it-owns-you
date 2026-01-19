@@ -1,6 +1,6 @@
 package com.originalflipster.pizza.menu;
 
-import com.originalflipster.pizza.kernel.Currency;
+import com.originalflipster.pizza.commons.Currency;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;

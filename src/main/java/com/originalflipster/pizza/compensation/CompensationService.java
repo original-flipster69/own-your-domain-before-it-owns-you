@@ -1,6 +1,6 @@
 package com.originalflipster.pizza.compensation;
 
-import com.originalflipster.pizza.kernel.FailureReason;
+import com.originalflipster.pizza.delivery.FailureReason;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

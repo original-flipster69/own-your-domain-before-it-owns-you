@@ -1,6 +1,6 @@
 package com.originalflipster.pizza.livestream;
 
-import com.originalflipster.pizza.kernel.OrderId;
+import com.originalflipster.pizza.commons.OrderId;
 
 class StreamSession {
 

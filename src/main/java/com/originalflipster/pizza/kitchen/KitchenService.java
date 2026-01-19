@@ -1,9 +1,7 @@
 package com.originalflipster.pizza.kitchen;
 
-import com.originalflipster.pizza.kernel.OrderId;
-import com.originalflipster.pizza.kernel.event.OrderPaidEvent;
-import com.originalflipster.pizza.kernel.event.PizzaBakingFinishedEvent;
-import com.originalflipster.pizza.kernel.event.PizzaBakingStartedEvent;
+import com.originalflipster.pizza.commons.OrderId;
+import com.originalflipster.pizza.payment.OrderPaidEvent;
 import java.time.Instant;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;

@@ -1,8 +1,8 @@
 package com.originalflipster.pizza.livestream;
 
-import com.originalflipster.pizza.kernel.OrderId;
-import com.originalflipster.pizza.kernel.event.PizzaBakingFinishedEvent;
-import com.originalflipster.pizza.kernel.event.PizzaBakingStartedEvent;
+import com.originalflipster.pizza.commons.OrderId;
+import com.originalflipster.pizza.kitchen.PizzaBakingFinishedEvent;
+import com.originalflipster.pizza.kitchen.PizzaBakingStartedEvent;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

@@ -1,8 +1,8 @@
 package com.originalflipster.pizza.payment;
 
-import com.originalflipster.pizza.kernel.Currency;
-import com.originalflipster.pizza.kernel.Money;
-import com.originalflipster.pizza.kernel.OrderId;
+import com.originalflipster.pizza.commons.Currency;
+import com.originalflipster.pizza.commons.Money;
+import com.originalflipster.pizza.commons.OrderId;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

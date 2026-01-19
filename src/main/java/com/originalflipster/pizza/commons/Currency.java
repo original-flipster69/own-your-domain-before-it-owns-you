@@ -1,4 +1,4 @@
-package com.originalflipster.pizza.kernel;
+package com.originalflipster.pizza.commons;
 
 public enum Currency {
   EURO("€"),

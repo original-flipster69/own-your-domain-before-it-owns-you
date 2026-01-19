@@ -2,7 +2,7 @@ package com.originalflipster.pizza.order;
 
 import static com.originalflipster.pizza.order.Order.State.OPEN;
 
-import com.originalflipster.pizza.kernel.OrderId;
+import com.originalflipster.pizza.commons.OrderId;
 import java.util.HashSet;
 import java.util.Set;
 

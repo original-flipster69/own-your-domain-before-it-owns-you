@@ -1,10 +1,7 @@
 package com.originalflipster.pizza.delivery;
 
-import com.originalflipster.pizza.kernel.FailureReason;
-import com.originalflipster.pizza.kernel.OrderId;
-import com.originalflipster.pizza.kernel.event.DeliveryCreatedEvent;
-import com.originalflipster.pizza.kernel.event.OrderPaidEvent;
-import com.originalflipster.pizza.kernel.event.ReadyForPickupEvent;
+import com.originalflipster.pizza.commons.OrderId;
+import com.originalflipster.pizza.payment.OrderPaidEvent;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
