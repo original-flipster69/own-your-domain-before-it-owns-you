@@ -1,7 +1,7 @@
 package com.originalflipster.pizza.payment;
 
 enum Status {
+  OPEN,
   AUTHORIZED,
-  CAPTURED,
   REFUNDED
 }

@@ -1,3 +1,7 @@
 package com.originalflipster.pizza.kernel.event;
 
-public class CourierAssignedEvent {}
+import com.originalflipster.pizza.kernel.OrderId;
+import java.time.Instant;
+
+public record CourierAssignedEvent(
+) {}

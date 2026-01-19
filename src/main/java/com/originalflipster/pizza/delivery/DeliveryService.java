@@ -2,6 +2,8 @@ package com.originalflipster.pizza.delivery;
 
 import com.originalflipster.pizza.kernel.FailureReason;
 import com.originalflipster.pizza.kernel.OrderId;
+import com.originalflipster.pizza.kernel.event.DeliveryCreatedEvent;
+import com.originalflipster.pizza.kernel.event.OrderPaidEvent;
 import com.originalflipster.pizza.kernel.event.ReadyForPickupEvent;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
@@ -43,5 +45,12 @@ class DeliveryService {
                 .orElseThrow(() -> new IllegalArgumentException("delivery for order not found")));
     //    delivery.assignCourier(findCourier());
     repo.save(delivery.toEntity());
+  }
+
+  @EventListener
+  void onOrderPaid(OrderPaidEvent event) {
+    //create new delivery
+
+    publisher.publishEvent(new DeliveryCreatedEvent());
   }
 }

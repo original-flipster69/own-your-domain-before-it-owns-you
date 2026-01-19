@@ -1,5 +1,9 @@
 package com.originalflipster.pizza.order;
 
+import com.originalflipster.pizza.kernel.OrderId;
+import com.originalflipster.pizza.kernel.event.OrderPaidEvent;
+import org.hibernate.validator.internal.constraintvalidators.bv.time.pastorpresent.PastOrPresentValidatorForCalendar;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -8,9 +12,14 @@ import org.springframework.transaction.annotation.Transactional;
 class OrderService {
 
   private final OrderRepository repository;
+  private final ApplicationEventPublisher publisher;
+  private final PastOrPresentValidatorForCalendar pastOrPresentValidatorForCalendar;
 
-  OrderService(OrderRepository repository) {
+  OrderService(OrderRepository repository, ApplicationEventPublisher publisher,
+               PastOrPresentValidatorForCalendar pastOrPresentValidatorForCalendar) {
     this.repository = repository;
+    this.publisher = publisher;
+    this.pastOrPresentValidatorForCalendar = pastOrPresentValidatorForCalendar;
   }
 
   Order start() {
@@ -26,7 +35,7 @@ class OrderService {
 
   void cancel() {}
 
-  void send() {}
-
-  void submit() {}
+  void submit(OrderId orderId) {
+    publisher.publishEvent(new OrderPaidEvent(orderId));
+  }
 }

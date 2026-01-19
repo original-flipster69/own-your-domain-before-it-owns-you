@@ -10,13 +10,18 @@ class Payment {
   private Money amount;
   private Status status;
 
-  Payment(PaymentId id, OrderId orderId) {
+  private Payment(PaymentId id, OrderId orderId, Money amount, Status status) {
     this.id = id;
     this.orderId = orderId;
+    this.status = status;
+  }
+
+  void authorize() {
+    status = Status.AUTHORIZED;
   }
 
   void refund(Money refundAmount) {
-    if (status != Status.CAPTURED) {
+    if (status != Status.AUTHORIZED) {
       throw new IllegalStateException("Cannot refund");
     }
     status = Status.REFUNDED;
@@ -27,6 +32,10 @@ class Payment {
   }
 
   static Payment fromEntity(PaymentEntity entity) {
-    return new Payment(entity.getId(), entity.getOrderId());
+    return new Payment(PaymentId.of(entity.getId()), OrderId.of(entity.getOrderId()), entity.getPrice(), entity.getStatus());
+  }
+
+  static Payment open(OrderId orderId, Money amount) {
+    return new Payment(PaymentId.get(), orderId, amount, Status.OPEN);
   }
 }

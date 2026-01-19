@@ -1,3 +1,5 @@
 package com.originalflipster.pizza.kernel.event;
 
-public class OrderPaidEvent {}
+import com.originalflipster.pizza.kernel.OrderId;
+
+public record OrderPaidEvent(OrderId orderId) {}
